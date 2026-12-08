@@ -24,6 +24,30 @@
           "value": "该公式确定了任意字母表大小下这类双重多重集排列的个数。二次方程给出初始计数 1，之后每个系数由更低次的系数递推确定。"
         }
       },
+      "review": {
+        "boundary_cases": "n = 0 counts the empty word, giving c_0 = 1. The radical has constant coefficient 1. Independent enumeration for n = 1 through 4 gives 1, 4, 16, 68.",
+        "correspondence": {
+          "conclusion": "The degree-n coefficient of the ordinary generating function is the exact cardinality for every n. The counting series has constant coefficient 1 and satisfies the quadratic in the frozen target.",
+          "correspondence": "Writing A = (1 - X)^2, the equality (A - 2XR)^2 - (A^2 - 4XA) = 4X(XR^2 - AR + A) gives both directions by cancellation. Constant coefficient 1 fixes the radical branch.",
+          "definitions": "A doubled word is a list permutation of [1,1,...,n,n]. Classical occurrence preserves all comparisons and repeats and is represented by a rank map and a sublist.",
+          "hypotheses": "Any n in the natural numbers. Every word counted avoids 1221, 2112, 1132 and 2213.",
+          "reviewer": "site-review-9YlEe3_DMcmtMO1TNhL0tAXfphXGAqhGdSPpODKuyDA",
+          "scope": "All n ≥ 0 for the second data row. Table 4 uses the same formula for the third row, which specifies the distinct avoider set {1233, 1322}.",
+          "source_statement": "Elizalde and Luo, arXiv:2412.00336v6, Section 4, Table 4, second data row at S4.T4.2.3, for {1132, 2213}. Section 1 supplies the definitions."
+        },
+        "dependencies": "The frozen target imports Mathlib.Data.Set.Card and Mathlib.RingTheory.PowerSeries.Basic. TrureTuring is a later proof source, credited separately.",
+        "domains": "Natural-number alphabet sizes, words over {1,...,n} with each letter twice, set cardinalities, and formal power series over the integers with the displayed quotient interpreted over the rationals.",
+        "evidence": {
+          "audit_sha256": "16d91dadbcd5c7f8dd8c27b74845a17b264a89b86d998629dd991333add39769",
+          "owner_pull_request": 1,
+          "proposal_sha256": "981a416a76fffc110233f4d08f1417c8fee4222140b59e775feee12cb2952789"
+        },
+        "nonvacuity": "The empty word and the words formed by doubled letters in decreasing order supply admissible words. Every avoided pattern and every degree is represented explicitly.",
+        "preparer": "site-publication-396f871a5e0f5d81afde18212c7508392f750fff",
+        "reviewer": "site-review-9YlEe3_DMcmtMO1TNhL0tAXfphXGAqhGdSPpODKuyDA",
+        "source_sha256": "a24e2529071b9e986fa4f3633bdc99329537341a6f51313e11c019ba9843be8c",
+        "target_digest": "e772a108a4b41dcff847d568c16ab9ea25ad8c74e49a2540c1a0347eba12a9d0"
+      },
       "source": {
         "authors": [
           "Sergi Elizalde",
@@ -35,7 +59,7 @@
         "revision": "396f871a5e0f5d81afde18212c7508392f750fff",
         "sha256": "a24e2529071b9e986fa4f3633bdc99329537341a6f51313e11c019ba9843be8c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e772a108a4b41dcff847d568c16ab9ea25ad8c74e49a2540c1a0347eba12a9d0"
     }
   }
