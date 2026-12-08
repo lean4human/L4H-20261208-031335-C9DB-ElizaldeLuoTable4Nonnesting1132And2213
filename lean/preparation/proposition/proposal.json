@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For $n\\geq 0$, a permutation is a word in which each letter from $1$ to $n$ occurs twice and there are no other letters.",
+      "id": "alphabet",
+      "lean_fragment": "word.Perm ((List.range' 1 n).flatMap fun a => [a, a])",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An occurrence of a pattern is a subsequence at strictly increasing positions preserving all strict comparisons and equalities of the pattern.",
+      "id": "occurrence",
+      "lean_fragment": "(∀ i, 1 ≤ i → i < pattern.foldr max 0 → letter i < letter (i + 1)) ∧\n    (pattern.map letter).Sublist word",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A word is nonnesting if it avoids $1221$ and $2112$.",
+      "id": "nonnesting",
+      "lean_fragment": "¬ elizaldeLuoContains [1, 2, 2, 1] word ∧\n    ¬ elizaldeLuoContains [2, 1, 1, 2] word",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $c_n$ be the number of nonnesting permutations of the multiset $\\{1,1,\\ldots,n,n\\}$ that avoid both $1132$ and $2213$.",
+      "id": "table-patterns",
+      "lean_fragment": "¬ elizaldeLuoContains [1, 1, 3, 2] word ∧\n    ¬ elizaldeLuoContains [2, 2, 1, 3] word",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The exponent $n$ counts distinct letters.",
+      "id": "counting-series",
+      "lean_fragment": "PowerSeries.mk fun n => ((elizaldeLuoAvoiders n).ncard : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Equivalently, prove that the counting series satisfies $xR^2-(1-x)^2R+(1-x)^2=0$ and $R(0)=1$.",
+      "id": "quadratic-and-branch",
+      "lean_fragment": "constantCoeff elizaldeLuoOGF = 1 ∧\n    X * elizaldeLuoOGF ^ 2 - (1 - X) ^ 2 * elizaldeLuoOGF + (1 - X) ^ 2 = 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-396f871a5e0f5d81afde18212c7508392f750fff",
+  "reading": {
+    "en": {
+      "contribution": "The target captures the ordinary generating function in the second data row of Table 4. Its quadratic and constant coefficient determine the exact number for every alphabet size.",
+      "credit": "Sergi Elizalde and Amya Luo proposed the conjecture in their 2024 preprint and report checking it through n = 8. Table 4 identifies OEIS A006319. The TrureTuring contributors proved the quadratic for all degrees in NonnestingRoyalLow.result. AlyciaBHZ submitted the formalization in PR 11687, merged on 1 October 2026.",
+      "motivation": "The paper asks for exact enumeration of doubled nonnesting permutations that avoid specified classical patterns.",
+      "statement": "Let $c_n$ be the number of nonnesting permutations of the multiset $\\{1,1,\\ldots,n,n\\}$ that avoid both $1132$ and $2213$. Prove the formula in row 2 of Table 4 for their ordinary generating function\n$$\nR(x)=\\sum_{n\\geq 0}c_n x^n=\\frac{(1-x)^2-\\sqrt{(1-x)^4-4x(1-x)^2}}{2x}.\n$$\nThe square root is the formal power series with constant coefficient $1$. Equivalently, prove that the counting series satisfies $xR^2-(1-x)^2R+(1-x)^2=0$ and $R(0)=1$.",
+      "title": "Elizalde and Luo’s conjecture on nonnesting permutations avoiding 1132 and 2213"
+    },
+    "zh": {
+      "contribution": "冻结命题以二次方程和常数项刻画表 4 第 2 条的普通生成函数，确定任意字母表大小下的精确计数。",
+      "credit": "Sergi Elizalde 与 Amya Luo 在 2024 年预印本中提出猜想，并记载验算至 n = 8。表 4 标注 OEIS A006319。TrureTuring 贡献者在 NonnestingRoyalLow.result 中证明所有次数上的二次恒等式。AlyciaBHZ 提交的形式化 PR 11687 于 2026 年 10 月 1 日合入。",
+      "motivation": "原论文研究同时规避指定经典模式的非嵌套双重多重集排列，要求精确计数。",
+      "statement": "设 $c_n$ 为多重集 $\\{1,1,\\ldots,n,n\\}$ 中同时规避 $1132$ 和 $2213$ 的非嵌套排列数。证明表 4 第 2 条给出的普通生成函数公式\n$$\nR(x)=\\sum_{n\\geq 0}c_n x^n=\\frac{(1-x)^2-\\sqrt{(1-x)^4-4x(1-x)^2}}{2x}.\n$$\n平方根取常数项为 $1$ 的形式幂级数分支。等价地，证明计数级数满足 $xR^2-(1-x)^2R+(1-x)^2=0$ 和 $R(0)=1$。",
+      "title": "Elizalde 与 Luo 关于规避 1132 和 2213 的非嵌套排列的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-031335-C9DB-ElizaldeLuoTable4Nonnesting1132And2213",
+  "review_scope": {
+    "boundary_cases": "n = 0 counts the empty word, giving c_0 = 1. The radical has constant coefficient 1. Independent enumeration for n = 1 through 4 gives 1, 4, 16, 68.",
+    "correspondence": {
+      "conclusion": "The degree-n coefficient of the ordinary generating function is the exact cardinality for every n. The counting series has constant coefficient 1 and satisfies the quadratic in the frozen target.",
+      "correspondence": "Writing A = (1 - X)^2, the equality (A - 2XR)^2 - (A^2 - 4XA) = 4X(XR^2 - AR + A) gives both directions by cancellation. Constant coefficient 1 fixes the radical branch.",
+      "definitions": "A doubled word is a list permutation of [1,1,...,n,n]. Classical occurrence preserves all comparisons and repeats and is represented by a rank map and a sublist.",
+      "hypotheses": "Any n in the natural numbers. Every word counted avoids 1221, 2112, 1132 and 2213.",
+      "reviewer": "site-review-9YlEe3_DMcmtMO1TNhL0tAXfphXGAqhGdSPpODKuyDA",
+      "scope": "All n ≥ 0 for the second data row. Table 4 uses the same formula for the third row, which specifies the distinct avoider set {1233, 1322}.",
+      "source_statement": "Elizalde and Luo, arXiv:2412.00336v6, Section 4, Table 4, second data row at S4.T4.2.3, for {1132, 2213}. Section 1 supplies the definitions."
+    },
+    "dependencies": "The frozen target imports Mathlib.Data.Set.Card and Mathlib.RingTheory.PowerSeries.Basic. TrureTuring is a later proof source, credited separately.",
+    "domains": "Natural-number alphabet sizes, words over {1,...,n} with each letter twice, set cardinalities, and formal power series over the integers with the displayed quotient interpreted over the rationals.",
+    "nonvacuity": "The empty word and the words formed by doubled letters in decreasing order supply admissible words. Every avoided pattern and every degree is represented explicitly.",
+    "preparer": "site-publication-396f871a5e0f5d81afde18212c7508392f750fff",
+    "reviewer": "site-review-9YlEe3_DMcmtMO1TNhL0tAXfphXGAqhGdSPpODKuyDA",
+    "source_sha256": "a24e2529071b9e986fa4f3633bdc99329537341a6f51313e11c019ba9843be8c",
+    "target_digest": "e772a108a4b41dcff847d568c16ab9ea25ad8c74e49a2540c1a0347eba12a9d0"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Sergi Elizalde",
+      "Amya Luo"
+    ],
+    "locator": "arXiv:2412.00336v6, §4, Table 4, row 2, {1132, 2213}. Definitions in §1.",
+    "path": "README.md",
+    "prior_credit": "Sergi Elizalde and Amya Luo stated the conjecture in the original preprint in 2024 and reported checking it through n = 8. The TrureTuring contributors proved the counting-series quadratic in NonnestingRoyalLow.result. AlyciaBHZ submitted the formalization in PR #11687, merged on 1 October 2026 at 800b361de43d6703e7f9ce90d5e00394a5af1973.",
+    "revision": "396f871a5e0f5d81afde18212c7508392f750fff",
+    "sha256": "a24e2529071b9e986fa4f3633bdc99329537341a6f51313e11c019ba9843be8c"
+  },
+  "source_digest": "a24e2529071b9e986fa4f3633bdc99329537341a6f51313e11c019ba9843be8c",
+  "sources": {
+    "README.md": {
+      "sha256": "a24e2529071b9e986fa4f3633bdc99329537341a6f51313e11c019ba9843be8c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Data.Set.Card\nimport Mathlib.RingTheory.PowerSeries.Basic\n\nopen PowerSeries\n\n/-- A classical occurrence is a sublist obtained by replacing the ranks in the pattern\nwith strictly increasing letters. All copies of a rank are replaced by the same letter. -/\ndef elizaldeLuoContains (pattern word : List ℕ) : Prop :=\n  ∃ letter : ℕ → ℕ,\n    (∀ i, 1 ≤ i → i < pattern.foldr max 0 → letter i < letter (i + 1)) ∧\n    (pattern.map letter).Sublist word\n\n/-- Doubled permutations avoiding the two nesting patterns and the two patterns of Table 4, row 2. -/\ndef elizaldeLuoAvoiders (n : ℕ) : Set (List ℕ) :=\n  {word | word.Perm ((List.range' 1 n).flatMap fun a => [a, a]) ∧\n    ¬ elizaldeLuoContains [1, 2, 2, 1] word ∧\n    ¬ elizaldeLuoContains [2, 1, 1, 2] word ∧\n    ¬ elizaldeLuoContains [1, 1, 3, 2] word ∧\n    ¬ elizaldeLuoContains [2, 2, 1, 3] word}\n\n/-- The coefficient of degree n counts the words on n distinct letters. -/\nnoncomputable def elizaldeLuoOGF : PowerSeries ℤ :=\n  PowerSeries.mk fun n => ((elizaldeLuoAvoiders n).ncard : ℤ)\n\n/-- The quadratic form of the conjectured OGF, including the empty word at degree zero. -/\ndef wishpool_target_prop : Prop :=\n  constantCoeff elizaldeLuoOGF = 1 ∧\n    X * elizaldeLuoOGF ^ 2 - (1 - X) ^ 2 * elizaldeLuoOGF + (1 - X) ^ 2 = 0\n",
+    "state": "preparing",
+    "target_digest": "e772a108a4b41dcff847d568c16ab9ea25ad8c74e49a2540c1a0347eba12a9d0"
+  },
+  "target_id": "proposition"
+}

@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The empty alphabet gives only the empty list. For n = 1 the list [1, 1] is the unique word.",
+      "clause": "alphabet",
+      "conclusion": "For every natural n the base list doubles exactly the n letters from 1 through n. List.Perm preserves multiplicities.",
+      "definitions": "For every natural n the base list doubles exactly the n letters from 1 through n. List.Perm preserves multiplicities.",
+      "dependencies": "Ordinary finite word permutations, classical subsequences and integer formal power series.",
+      "hypotheses": "The alphabet size is any natural number, and the stated doubled-word and classical avoidance conditions define the finite set.",
+      "nonvacuity": "The empty word is counted, and the word consisting of the labels in decreasing doubled blocks is admissible at every n.",
+      "quantifiers": "For every natural n the base list doubles exactly the n letters from 1 through n. List.Perm preserves multiplicities.",
+      "scope_and_credit": "Elizalde and Luo, arXiv:2412.00336v6, Sections 1 and 4, Table 4 second data row.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For lengths below four the sublist condition precludes any occurrence. Labels in every occurrence belong to the doubled word.",
+      "clause": "occurrence",
+      "conclusion": "For any word and any of the four patterns, contiguous ranks from 1 to the maximum and strict adjacent-rank comparisons enforce the complete relative order. Mapping one letter per rank preserves equality, and Sublist gives strictly increasing positions.",
+      "definitions": "For any word and any of the four patterns, contiguous ranks from 1 to the maximum and strict adjacent-rank comparisons enforce the complete relative order. Mapping one letter per rank preserves equality, and Sublist gives strictly increasing positions.",
+      "dependencies": "Ordinary finite word permutations, classical subsequences and integer formal power series.",
+      "hypotheses": "The alphabet size is any natural number, and the stated doubled-word and classical avoidance conditions define the finite set.",
+      "nonvacuity": "The empty word is counted, and the word consisting of the labels in decreasing doubled blocks is admissible at every n.",
+      "quantifiers": "For any word and any of the four patterns, contiguous ranks from 1 to the maximum and strict adjacent-rank comparisons enforce the complete relative order. Mapping one letter per rank preserves equality, and Sublist gives strictly increasing positions.",
+      "scope_and_credit": "Elizalde and Luo, arXiv:2412.00336v6, Sections 1 and 4, Table 4 second data row.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "With no letters or one letter there cannot be nested arcs on distinct labels.",
+      "clause": "nonnesting",
+      "conclusion": "For every doubled word the two patterns exclude both possible relative orders of the labels of nested arcs.",
+      "definitions": "For every doubled word the two patterns exclude both possible relative orders of the labels of nested arcs.",
+      "dependencies": "Ordinary finite word permutations, classical subsequences and integer formal power series.",
+      "hypotheses": "The alphabet size is any natural number, and the stated doubled-word and classical avoidance conditions define the finite set.",
+      "nonvacuity": "The empty word is counted, and the word consisting of the labels in decreasing doubled blocks is admissible at every n.",
+      "quantifiers": "For every doubled word the two patterns exclude both possible relative orders of the labels of nested arcs.",
+      "scope_and_credit": "Elizalde and Luo, arXiv:2412.00336v6, Sections 1 and 4, Table 4 second data row.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both additional patterns require three labels. The two-letter count is four, and independent three-letter enumeration gives sixteen.",
+      "clause": "table-patterns",
+      "conclusion": "The conjunction requires avoidance of both additional patterns at every n. It represents the second data row of Table 4.",
+      "definitions": "The conjunction requires avoidance of both additional patterns at every n. It represents the second data row of Table 4.",
+      "dependencies": "Ordinary finite word permutations, classical subsequences and integer formal power series.",
+      "hypotheses": "The alphabet size is any natural number, and the stated doubled-word and classical avoidance conditions define the finite set.",
+      "nonvacuity": "The empty word is counted, and the word consisting of the labels in decreasing doubled blocks is admissible at every n.",
+      "quantifiers": "The conjunction requires avoidance of both additional patterns at every n. It represents the second data row of Table 4.",
+      "scope_and_credit": "Elizalde and Luo, arXiv:2412.00336v6, Sections 1 and 4, Table 4 second data row.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty word contributes one at degree zero, and the word [1, 1] contributes one at degree one.",
+      "clause": "counting-series",
+      "conclusion": "At each natural degree n this series has the exact cardinality of the avoider set. It is finite as a subset of the permutations of the doubled base list.",
+      "definitions": "At each natural degree n this series has the exact cardinality of the avoider set. It is finite as a subset of the permutations of the doubled base list.",
+      "dependencies": "Ordinary finite word permutations, classical subsequences and integer formal power series.",
+      "hypotheses": "The alphabet size is any natural number, and the stated doubled-word and classical avoidance conditions define the finite set.",
+      "nonvacuity": "The empty word is counted, and the word consisting of the labels in decreasing doubled blocks is admissible at every n.",
+      "quantifiers": "At each natural degree n this series has the exact cardinality of the avoider set. It is finite as a subset of the permutations of the doubled base list.",
+      "scope_and_credit": "Elizalde and Luo, arXiv:2412.00336v6, Sections 1 and 4, Table 4 second data row.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At degree zero the quadratic reads 1 - R(0) = 0. In characteristic zero S(0) = 1 selects the unique square-root branch. The numerator has zero constant coefficient, so division by 2X is defined as a rational formal series and produces the integral counting series.",
+      "clause": "quadratic-and-branch",
+      "conclusion": "Equality in the formal power series ring covers all degrees. With A = (1 - X)^2, the square root S = A - 2XR has S(0) = 1 and S^2 = A^2 - 4XA exactly when the quadratic holds.",
+      "definitions": "Equality in the formal power series ring covers all degrees. With A = (1 - X)^2, the square root S = A - 2XR has S(0) = 1 and S^2 = A^2 - 4XA exactly when the quadratic holds.",
+      "dependencies": "Ordinary finite word permutations, classical subsequences and integer formal power series.",
+      "hypotheses": "The alphabet size is any natural number, and the stated doubled-word and classical avoidance conditions define the finite set.",
+      "nonvacuity": "The empty word is counted, and the word consisting of the labels in decreasing doubled blocks is admissible at every n.",
+      "quantifiers": "Equality in the formal power series ring covers all degrees. With A = (1 - X)^2, the square root S = A - 2XR has S(0) = 1 and S^2 = A^2 - 4XA exactly when the quadratic holds.",
+      "scope_and_credit": "Elizalde and Luo, arXiv:2412.00336v6, Sections 1 and 4, Table 4 second data row.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "981a416a76fffc110233f4d08f1417c8fee4222140b59e775feee12cb2952789",
+  "repository": "lean4human/L4H-20261208-031335-C9DB-ElizaldeLuoTable4Nonnesting1132And2213",
+  "reviewer_operation": "site-review-9YlEe3_DMcmtMO1TNhL0tAXfphXGAqhGdSPpODKuyDA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The v6 HTML places the two-pattern set in Table 4 data row 2 and spans its generating function and A006319 cells across data rows 2 and 3. Section 1 defines c_n as the cardinality of nonnesting doubled permutations avoiding every listed pattern. The frozen bilingual text and Lean target agree on the alphabet, the multiplicities, all four pattern tests, and exact coefficients at every natural degree. The quadratic is equivalent to the displayed formal radical with constant coefficient 1 and determines all coefficients including the empty word. The 2024 v1 Table 4 data row 3 and the journal Table 4 on printed page 37 give the same conjecture. Section 4's Problem 1 asks for c_n(123). Its alphabet-size parameter is shared, while its avoided pattern has length three.",
+  "source_digest": "a24e2529071b9e986fa4f3633bdc99329537341a6f51313e11c019ba9843be8c",
+  "target_id": "proposition"
+}
